@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "2.0.0",
+  "platforms": [
+    {
+      "id": "termux",
+      "name": "Android (Termux)",
+      "installer": "platforms/termux/install-termux.sh",
+      "guide": "platforms/termux/README.md",
+      "architectures": ["aarch64", "armv7l", "x86_64"],
+      "packageManager": "pkg",
+      "defaultInstallDir": "~/.ultimate3dstudio",
+      "desktopBlenderSupported": false,
+      "mcpDefaultUrl": "http://127.0.0.1:8765/mcp",
+      "notes": "Runs directly on Android alongside Ultimate 3D Studio over localhost. Desktop Blender is explicitly excluded."
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "installer": "platforms/linux/install-linux.sh",
+      "guide": "platforms/linux/README.md",
+      "architectures": ["x86_64", "aarch64"],
+      "packageManager": "apt-get|dnf|pacman",
+      "defaultInstallDir": "~/.ultimate3dstudio",
+      "desktopBlenderSupported": true,
+      "mcpDefaultUrl": "http://<android-device-ip>:8765/mcp",
+      "notes": "Connects to Ultimate 3D Studio over LAN or ADB port forwarding (adb forward tcp:8765 tcp:8765)."
+    },
+    {
+      "id": "windows",
+      "name": "Windows",
+      "installer": "platforms/windows/install-windows.ps1",
+      "guide": "platforms/windows/README.md",
+      "architectures": ["x64", "arm64"],
+      "packageManager": "winget",
+      "defaultInstallDir": "%USERPROFILE%\\.ultimate3dstudio",
+      "desktopBlenderSupported": true,
+      "mcpDefaultUrl": "http://<android-device-ip>:8765/mcp",
+      "notes": "Supports PowerShell 5.1 and PowerShell 7+. Supports optional desktop Blender integration."
+    },
+    {
+      "id": "macos",
+      "name": "macOS",
+      "installer": "platforms/macos/install-macos.sh",
+      "guide": "platforms/macos/README.md",
+      "architectures": ["arm64", "x86_64"],
+      "packageManager": "brew",
+      "defaultInstallDir": "~/.ultimate3dstudio",
+      "desktopBlenderSupported": true,
+      "mcpDefaultUrl": "http://<android-device-ip>:8765/mcp",
+      "notes": "Supports Apple Silicon (M-series) and Intel Macs using Homebrew."
+    }
+  ]
+}

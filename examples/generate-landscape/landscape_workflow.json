@@ -1,0 +1,118 @@
+{
+  "workflow": "alpine-sunset-landscape",
+  "version": "2.0.0",
+  "description": "Procedural ridged mountain terrain with reflective alpine lake and sunset HDRI lighting.",
+  "steps": [
+    {
+      "tool": "create_primitive",
+      "arguments": {
+        "primitive": "plane",
+        "name": "AlpineTerrain",
+        "position": [0, 0, 0],
+        "scale": [14, 1, 14]
+      }
+    },
+    {
+      "tool": "subdivide_mesh",
+      "arguments": {
+        "target": "AlpineTerrain",
+        "levels": 3,
+        "smooth": true
+      }
+    },
+    {
+      "tool": "sculpt_displace",
+      "arguments": {
+        "target": "AlpineTerrain",
+        "mode": "ridge",
+        "strength": 1.35,
+        "frequency": 0.45,
+        "octaves": 4,
+        "seed": 108
+      }
+    },
+    {
+      "tool": "smooth_shade",
+      "arguments": {
+        "target": "AlpineTerrain",
+        "enabled": true
+      }
+    },
+    {
+      "tool": "set_material_properties",
+      "arguments": {
+        "target": "AlpineTerrain",
+        "baseColorHex": "#4E5B45",
+        "proceduralTexture": "noise",
+        "proceduralSecondaryColor": "#7B746C",
+        "proceduralScale": 6.0,
+        "proceduralStrength": 0.65,
+        "roughness": 0.88
+      }
+    },
+    {
+      "tool": "create_primitive",
+      "arguments": {
+        "primitive": "plane",
+        "name": "AlpineLake",
+        "position": [0, 0.25, 0],
+        "scale": [14, 1, 14]
+      }
+    },
+    {
+      "tool": "set_material_properties",
+      "arguments": {
+        "target": "AlpineLake",
+        "baseColorHex": "#164A64",
+        "metallic": 0.0,
+        "roughness": 0.06,
+        "ior": 1.33,
+        "alpha": 0.86
+      }
+    },
+    {
+      "tool": "set_shading_mode",
+      "arguments": {
+        "mode": "RENDERED"
+      }
+    },
+    {
+      "tool": "set_environment_hdri",
+      "arguments": {
+        "preset": "sunset",
+        "intensity": 1.15,
+        "rotation": 45
+      }
+    },
+    {
+      "tool": "create_light",
+      "arguments": {
+        "type": "directional",
+        "name": "SunsetSun",
+        "position": [8, 5, -6],
+        "target": [0, 0, 0],
+        "colorHex": "#FFB26B",
+        "intensity": 2.4,
+        "castShadows": true,
+        "softShadowRadius": 2.2
+      }
+    },
+    {
+      "tool": "frame_camera",
+      "arguments": {
+        "position": [0, 4.2, 11.5],
+        "lookAt": [0, 0.8, 0],
+        "fov": 45
+      }
+    },
+    {
+      "tool": "capture_viewport",
+      "arguments": {
+        "cameraAngle": "current",
+        "format": "png",
+        "width": 960,
+        "height": 540
+      }
+    }
+  ]
+}

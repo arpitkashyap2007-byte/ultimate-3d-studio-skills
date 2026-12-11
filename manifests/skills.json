@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "2.0.0",
+  "repository": "ultimate-3d-studio-skills",
+  "studioVersion": "2.0.0",
+  "mcpProtocolVersion": "2024-11-05",
+  "skills": [
+    {
+      "id": "3d-modeling",
+      "name": "3D Modeling",
+      "version": "2.0.0",
+      "category": "modeling",
+      "path": "skills/3d-modeling/SKILL.md",
+      "description": "Construct, edit, deform, subdivide, merge, and organize 3D geometry using Ultimate 3D Studio's 22+ primitives, Edit Mode tools, modifiers, and MCP v2.0.0 mesh tools.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "get_scene_info",
+        "create_primitive",
+        "select_object",
+        "rename_object",
+        "transform_object",
+        "duplicate_object",
+        "delete_object",
+        "set_parent",
+        "deform_mesh",
+        "taper_bend_twist",
+        "subdivide_mesh",
+        "smooth_shade",
+        "join_objects",
+        "save_project"
+      ],
+      "dependencies": ["python3"]
+    },
+    {
+      "id": "blender",
+      "name": "Blender Interop & Round-Trip Workflow",
+      "version": "2.0.0",
+      "category": "interop",
+      "path": "skills/blender/SKILL.md",
+      "description": "Exchange scenes, PBR materials, and hierarchies between Ultimate 3D Studio and desktop Blender via binary .glb, .gltf, and Wavefront .obj/.mtl.",
+      "platforms": ["linux", "windows", "macos", "termux"],
+      "requiredTools": [
+        "import_mesh",
+        "export_mesh",
+        "get_scene_info",
+        "frame_camera",
+        "capture_viewport",
+        "blender_import_glb"
+      ],
+      "dependencies": ["python3", "blender-desktop-optional"]
+    },
+    {
+      "id": "landscape-generation",
+      "name": "Landscape & Environment Generation",
+      "version": "2.0.0",
+      "category": "environment",
+      "path": "skills/landscape-generation/SKILL.md",
+      "description": "Build natural terrains across 16 biomes with heightfield sculpting, rivers, foliage scattering, ocean water, procedural sky/weather, and HDRI lighting.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "create_primitive",
+        "subdivide_mesh",
+        "sculpt_displace",
+        "deform_mesh",
+        "set_material_properties",
+        "set_environment_hdri",
+        "create_light",
+        "frame_camera",
+        "capture_viewport"
+      ],
+      "dependencies": ["python3"]
+    },
+    {
+      "id": "character-creation",
+      "name": "Character Creation & Organic Assembly",
+      "version": "2.0.0",
+      "category": "character",
+      "path": "skills/character-creation/SKILL.md",
+      "description": "Design stylized and realistic characters or creatures using Ultimate 3D Studio's humanoid generator, fine-scale micro-details (min scale 0.005), organic sculpting, fur shells, and hierarchical parenting.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "create_primitive",
+        "transform_object",
+        "set_parent",
+        "deform_mesh",
+        "subdivide_mesh",
+        "smooth_shade",
+        "sculpt_displace",
+        "join_objects",
+        "fur_shell_material",
+        "set_material_properties",
+        "capture_viewport"
+      ],
+      "dependencies": ["python3"]
+    },
+    {
+      "id": "animation",
+      "name": "Timeline & Keyframe Animation",
+      "version": "2.0.0",
+      "category": "animation",
+      "path": "skills/animation/SKILL.md",
+      "description": "Animate transforms, parented hierarchies, cameras, and rigged limbs on Ultimate 3D Studio's Timeline with LINEAR, BEZIER, and STEP interpolation, Dope Sheet, and F-Curve workflows.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "get_scene_info",
+        "set_parent",
+        "set_timeline_range",
+        "set_current_frame",
+        "transform_object",
+        "insert_keyframe",
+        "delete_keyframe",
+        "play_animation",
+        "capture_viewport"
+      ],
+      "dependencies": ["python3"]
+    },
+    {
+      "id": "sculpting",
+      "name": "Digital Sculpting & Surface Displacement",
+      "version": "2.0.0",
+      "category": "sculpting",
+      "path": "skills/sculpting/SKILL.md",
+      "description": "Shape organic forms using Ultimate 3D Studio's 16+ sculpt brushes, symmetry, Dyntopo, Voxel Remesh, Multires layers, and procedural MCP sculpt displacement.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "subdivide_mesh",
+        "sculpt_displace",
+        "deform_mesh",
+        "smooth_shade",
+        "capture_viewport"
+      ],
+      "dependencies": ["python3"]
+    },
+    {
+      "id": "uv-editing",
+      "name": "UV Unwrapping & Layout Editing",
+      "version": "2.0.0",
+      "category": "texturing",
+      "path": "skills/uv-editing/SKILL.md",
+      "description": "Prepare clean UV coordinates with seam marking, projection unwrapping, island packing, and stretch diagnostics for PBR texturing and glTF/OBJ export.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "get_scene_info",
+        "select_object",
+        "set_material_properties",
+        "export_mesh",
+        "import_mesh",
+        "capture_viewport"
+      ],
+      "dependencies": ["python3"]
+    },
+    {
+      "id": "texture-painting",
+      "name": "3D Texture Painting & Map Baking",
+      "version": "2.0.0",
+      "category": "texturing",
+      "path": "skills/texture-painting/SKILL.md",
+      "description": "Paint directly onto 3D surfaces, apply procedural surface patterns, and bake Normal, AO, Diffuse, Roughness, Metallic, Combined, and Displacement maps.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "set_material_properties",
+        "set_shading_mode",
+        "capture_viewport",
+        "export_mesh"
+      ],
+      "dependencies": ["python3"]
+    },
+    {
+      "id": "materials",
+      "name": "PBR Materials, Shader Graph & Fur Shells",
+      "version": "2.0.0",
+      "category": "shading",
+      "path": "skills/materials/SKILL.md",
+      "description": "Author physically based materials with Principled BSDF, 20-node shader graphs, PBR texture maps (albedo/normal/roughness/AO/emissive), procedural grains, and volumetric fur shell shaders.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "set_material_properties",
+        "fur_shell_material",
+        "smooth_shade",
+        "set_shading_mode",
+        "capture_viewport"
+      ],
+      "dependencies": ["python3"]
+    },
+    {
+      "id": "lighting",
+      "name": "Studio Lighting & HDRI Environments",
+      "version": "2.0.0",
+      "category": "lighting",
+      "path": "skills/lighting/SKILL.md",
+      "description": "Design 3-point studio lighting, shadows, and IBL reflections using up to 6 real-time lights (directional, point, spot, hemisphere, key, rim, fill) and 10 HDRI presets.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "create_light",
+        "update_light",
+        "set_environment_hdri",
+        "set_shading_mode",
+        "capture_viewport"
+      ],
+      "dependencies": ["python3"]
+    },
+    {
+      "id": "rendering",
+      "name": "Viewport & CPU Path-Tracing Rendering",
+      "version": "2.0.0",
+      "category": "rendering",
+      "path": "skills/rendering/SKILL.md",
+      "description": "Frame shots, switch shading modes, capture offscreen viewport renders, and configure Ultimate 3D Studio's CPU BVH Monte Carlo Path Tracer with ACES tone mapping, denoiser, and render queue.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "set_shading_mode",
+        "frame_camera",
+        "set_camera_target",
+        "capture_viewport",
+        "set_environment_hdri",
+        "save_project"
+      ],
+      "dependencies": ["python3", "ffmpeg"]
+    },
+    {
+      "id": "geometry-nodes",
+      "name": "Procedural Geometry Nodes",
+      "version": "2.0.0",
+      "category": "procedural",
+      "path": "skills/geometry-nodes/SKILL.md",
+      "description": "Generate parametric structures using Ultimate 3D Studio's Geometry Nodes presets (Wave Grid, Spiral Tower, Crystal Cluster, Twisted Pillar, Dome) and MCP procedural deformations.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "create_primitive",
+        "duplicate_object",
+        "deform_mesh",
+        "taper_bend_twist",
+        "subdivide_mesh",
+        "join_objects",
+        "capture_viewport"
+      ],
+      "dependencies": ["python3"]
+    },
+    {
+      "id": "compositing",
+      "name": "Compositing & Post-Processing VFX",
+      "version": "2.0.0",
+      "category": "post-fx",
+      "path": "skills/compositing/SKILL.md",
+      "description": "Combine render passes, apply chroma keying, 2D motion tracking, color grading, bloom, and 18-node compositor effects in Ultimate 3D Studio.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "set_shading_mode",
+        "capture_viewport",
+        "ffmpeg_render_frames"
+      ],
+      "dependencies": ["python3", "ffmpeg"]
+    },
+    {
+      "id": "video-editing",
+      "name": "Multi-Track Video Editing & MP4 Export",
+      "version": "2.0.0",
+      "category": "video",
+      "path": "skills/video-editing/SKILL.md",
+      "description": "Assemble image sequences and rendered clips in Ultimate 3D Studio's Video Sequencer (H.264 MP4 export) and batch-encode frames across platforms with FFmpeg.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "set_timeline_range",
+        "set_current_frame",
+        "capture_viewport",
+        "ffmpeg_render_frames"
+      ],
+      "dependencies": ["python3", "ffmpeg"]
+    },
+    {
+      "id": "audio-editing",
+      "name": "Audio Track Synchronization & WAV Export",
+      "version": "2.0.0",
+      "category": "audio",
+      "path": "skills/audio-editing/SKILL.md",
+      "description": "Sync audio strips to the animation Timeline, manage volume fades and multi-track mixing in Ultimate 3D Studio's sequencer, and mux/export WAV or AAC tracks via FFmpeg.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "set_timeline_range",
+        "play_animation",
+        "ffmpeg_render_frames"
+      ],
+      "dependencies": ["ffmpeg"]
+    },
+    {
+      "id": "rigging",
+      "name": "Skeletal Rigging, Bones & LBS Skinning",
+      "version": "2.0.0",
+      "category": "rigging",
+      "path": "skills/rigging/SKILL.md",
+      "description": "Build armatures (empty, humanoid, quadruped), author bone chains, bind meshes with automatic inverse-distance weights, and pose skeletons with real-time Linear Blend Skinning and 2-bone IK/FK.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "create_armature",
+        "add_bone",
+        "bind_mesh_to_armature",
+        "pose_bone",
+        "set_parent",
+        "capture_viewport"
+      ],
+      "dependencies": ["python3"]
+    },
+    {
+      "id": "physics",
+      "name": "Physics, Cloth, Hair & Particle Simulation",
+      "version": "2.0.0",
+      "category": "simulation",
+      "path": "skills/physics/SKILL.md",
+      "description": "Configure rigid body collisions, cloth draping, hair/fur dynamics, and particle emitters in Ultimate 3D Studio's simulation engine alongside Timeline playback.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "get_scene_info",
+        "create_primitive",
+        "fur_shell_material",
+        "set_timeline_range",
+        "play_animation",
+        "capture_viewport"
+      ],
+      "dependencies": ["python3"]
+    },
+    {
+      "id": "ai-agent",
+      "name": "Autonomous AI 3D Scene Builder & Visual Feedback Loop",
+      "version": "2.0.0",
+      "category": "ai-automation",
+      "path": "skills/ai-agent/SKILL.md",
+      "description": "Orchestrate multi-step 3D asset creation, visual inspection via capture_viewport, iterative refinement, material shading, lighting, and animation using Ultimate 3D Studio's AI Scene Builder and MCP v2.0.0.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "get_scene_info",
+        "create_primitive",
+        "transform_object",
+        "set_parent",
+        "deform_mesh",
+        "subdivide_mesh",
+        "sculpt_displace",
+        "set_material_properties",
+        "fur_shell_material",
+        "create_light",
+        "set_environment_hdri",
+        "frame_camera",
+        "capture_viewport",
+        "insert_keyframe",
+        "save_project"
+      ],
+      "dependencies": ["python3", "nodejs"]
+    },
+    {
+      "id": "mcp",
+      "name": "Ultimate 3D Studio MCP v2.0.0 Server Integration",
+      "version": "2.0.0",
+      "category": "protocol",
+      "path": "skills/mcp/SKILL.md",
+      "description": "Connect external AI agents, Termux scripts, and desktop tools to Ultimate 3D Studio's embedded JSON-RPC 2.0 MCP v2.0.0 server with Bearer token authentication and 35 native tools.",
+      "platforms": ["termux", "linux", "windows", "macos"],
+      "requiredTools": [
+        "get_scene_info",
+        "capture_viewport",
+        "u3ds_mcp_client",
+        "mcp_bridge_check"
+      ],
+      "dependencies": ["python3", "nodejs"]
+    }
+  ]
+}

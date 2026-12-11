@@ -1,0 +1,290 @@
+{
+  "schemaVersion": "2.0.0",
+  "serverInfo": {
+    "name": "ultimate-3d-studio",
+    "version": "2.0.0",
+    "protocolVersion": "2024-11-05",
+    "defaultEndpoint": "http://127.0.0.1:8765/mcp",
+    "authScheme": "Bearer",
+    "tokenPrefix": "u3d_"
+  },
+  "mcpTools": [
+    {
+      "name": "get_scene_info",
+      "permissionId": "scene_read",
+      "category": "scene",
+      "description": "Inspect the active project, Timeline (currentFrame, frameStart, frameEnd, fps), shading mode, lights, HDRI environment, selected object, and scene objects with parentId and material properties.",
+      "requiredParams": []
+    },
+    {
+      "name": "create_primitive",
+      "permissionId": "mesh_create_delete",
+      "category": "modeling",
+      "description": "Create a new 3D primitive mesh (cube, sphere/uv_sphere, icosphere, cylinder, plane, cone, torus, circle, empty) with optional transform, resolution parameters, and smooth shading.",
+      "requiredParams": ["primitive"]
+    },
+    {
+      "name": "select_object",
+      "permissionId": "scene_read",
+      "category": "scene",
+      "description": "Select an existing scene object by its id or display name.",
+      "requiredParams": ["target"]
+    },
+    {
+      "name": "rename_object",
+      "permissionId": "transform_write",
+      "category": "scene",
+      "description": "Rename the currently selected object or the specified target object.",
+      "requiredParams": ["newName"]
+    },
+    {
+      "name": "transform_object",
+      "permissionId": "transform_write",
+      "category": "transform",
+      "description": "Set world position, Euler rotation (degrees), and/or scale (min 0.005 for fine details) on the target or selected object.",
+      "requiredParams": []
+    },
+    {
+      "name": "duplicate_object",
+      "permissionId": "mesh_create_delete",
+      "category": "modeling",
+      "description": "Duplicate the specified or currently selected 3D object.",
+      "requiredParams": []
+    },
+    {
+      "name": "delete_object",
+      "permissionId": "mesh_create_delete",
+      "category": "modeling",
+      "description": "Delete the specified or currently selected 3D object.",
+      "requiredParams": []
+    },
+    {
+      "name": "set_material_properties",
+      "permissionId": "material_edit",
+      "category": "materials",
+      "description": "Configure full PBR materials, texture maps (albedo/normal/roughness/AO), emissive glow, procedural shaders (none, fur_shell, noise_fur, subsurface), procedural textures, and fur parameters.",
+      "requiredParams": []
+    },
+    {
+      "name": "set_shading_mode",
+      "permissionId": "material_edit",
+      "category": "viewport",
+      "description": "Switch the viewport shading mode between SOLID, MATERIAL_PREVIEW, and RENDERED.",
+      "requiredParams": ["mode"]
+    },
+    {
+      "name": "save_project",
+      "permissionId": "project_export",
+      "category": "scene",
+      "description": "Save the currently active 3D Studio project to storage.",
+      "requiredParams": []
+    },
+    {
+      "name": "import_mesh",
+      "permissionId": "mesh_create_delete",
+      "category": "io",
+      "description": "Import a 3D mesh (.glb, .gltf with node hierarchy & embedded PBR textures, or .obj + .mtl) from storage path or base64 payload.",
+      "requiredParams": []
+    },
+    {
+      "name": "export_mesh",
+      "permissionId": "project_export",
+      "category": "io",
+      "description": "Export specified scene objects or entire scene to binary .glb or Wavefront .obj at a safe storage path.",
+      "requiredParams": []
+    },
+    {
+      "name": "capture_viewport",
+      "permissionId": "scene_read",
+      "category": "viewport",
+      "description": "Render the active 3D viewport and return a base64 PNG/JPEG screenshot from current, front, side, three_quarter, top, or back angle.",
+      "requiredParams": []
+    },
+    {
+      "name": "deform_mesh",
+      "permissionId": "transform_write",
+      "category": "modeling",
+      "description": "Apply parametric deformations (taper, bend, twist, stretch, bulge) along X, Y, or Z axis.",
+      "requiredParams": []
+    },
+    {
+      "name": "taper_bend_twist",
+      "permissionId": "transform_write",
+      "category": "modeling",
+      "description": "Taper, bend, twist, stretch, and bulge a mesh along X, Y, or Z axis (companion alias of deform_mesh).",
+      "requiredParams": []
+    },
+    {
+      "name": "subdivide_mesh",
+      "permissionId": "mesh_create_delete",
+      "category": "modeling",
+      "description": "Subdivide the target or selected mesh with Catmull-Clark smooth or midpoint subdivision (1 to 3 levels).",
+      "requiredParams": []
+    },
+    {
+      "name": "smooth_shade",
+      "permissionId": "material_edit",
+      "category": "modeling",
+      "description": "Toggle smooth interpolated vertex normals vs flat faceted normals on the target or selected mesh.",
+      "requiredParams": []
+    },
+    {
+      "name": "join_objects",
+      "permissionId": "mesh_create_delete",
+      "category": "modeling",
+      "description": "Merge multiple scene objects in world space into one unified editable mesh.",
+      "requiredParams": ["targets"]
+    },
+    {
+      "name": "sculpt_displace",
+      "permissionId": "transform_write",
+      "category": "sculpting",
+      "description": "Apply organic procedural 3D surface/fur bump displacement along vertex normals (fbm, ridge, fur_bump, cellular).",
+      "requiredParams": []
+    },
+    {
+      "name": "fur_shell_material",
+      "permissionId": "material_edit",
+      "category": "materials",
+      "description": "Enable volumetric multi-layer fur shell texturing and procedural fur-grain PBR maps on the target or selected object.",
+      "requiredParams": []
+    },
+    {
+      "name": "create_light",
+      "permissionId": "material_edit",
+      "category": "lighting",
+      "description": "Add a dynamic studio light (directional, point, spot, hemisphere, key, rim, fill) with shadow controls.",
+      "requiredParams": ["type"]
+    },
+    {
+      "name": "update_light",
+      "permissionId": "material_edit",
+      "category": "lighting",
+      "description": "Update an existing studio light's position, direction, color, intensity, shadows, or enabled state by id or name.",
+      "requiredParams": ["target"]
+    },
+    {
+      "name": "set_environment_hdri",
+      "permissionId": "material_edit",
+      "category": "lighting",
+      "description": "Configure studio IBL reflections and sky lighting via 10 built-in HDRI presets or a custom equirectangular HDRI map.",
+      "requiredParams": []
+    },
+    {
+      "name": "frame_camera",
+      "permissionId": "scene_read",
+      "category": "camera",
+      "description": "Frame a target object or entire model from a cameraAngle, or position the camera explicitly via position + lookAt + fov.",
+      "requiredParams": []
+    },
+    {
+      "name": "set_camera_target",
+      "permissionId": "scene_read",
+      "category": "camera",
+      "description": "Aim the viewport camera at a specific [x,y,z] position or scene object with optional orbit distance, yawDeg, and pitchDeg.",
+      "requiredParams": []
+    },
+    {
+      "name": "set_parent",
+      "permissionId": "transform_write",
+      "category": "hierarchy",
+      "description": "Parent a child scene object under a parent object (or null to unparent) preserving optional world transform.",
+      "requiredParams": ["child"]
+    },
+    {
+      "name": "set_timeline_range",
+      "permissionId": "transform_write",
+      "category": "animation",
+      "description": "Set the Timeline frame range (startFrame..endFrame) and playback frame rate (fps, 1..60).",
+      "requiredParams": ["startFrame", "endFrame"]
+    },
+    {
+      "name": "set_current_frame",
+      "permissionId": "scene_read",
+      "category": "animation",
+      "description": "Scrub the Timeline to a specific frame and immediately evaluate all keyframed transforms and parent-child hierarchies.",
+      "requiredParams": ["frame"]
+    },
+    {
+      "name": "insert_keyframe",
+      "permissionId": "transform_write",
+      "category": "animation",
+      "description": "Insert transform keyframes (position, rotation, scale) on a target object at a Timeline frame with LINEAR, BEZIER, or STEP interpolation.",
+      "requiredParams": ["target", "frame"]
+    },
+    {
+      "name": "delete_keyframe",
+      "permissionId": "transform_write",
+      "category": "animation",
+      "description": "Delete keyframes on the target object at a specific Timeline frame.",
+      "requiredParams": ["target", "frame"]
+    },
+    {
+      "name": "play_animation",
+      "permissionId": "scene_read",
+      "category": "animation",
+      "description": "Start or pause real-time Timeline animation playback in the viewport (up to 60fps) with optional loop toggle.",
+      "requiredParams": ["playing"]
+    },
+    {
+      "name": "create_armature",
+      "permissionId": "mesh_create_delete",
+      "category": "rigging",
+      "description": "Create a skeletal armature rig (empty, humanoid, or quadruped preset) and attach a scene root helper.",
+      "requiredParams": []
+    },
+    {
+      "name": "add_bone",
+      "permissionId": "mesh_create_delete",
+      "category": "rigging",
+      "description": "Add a new bone with head [x,y,z] and tail [x,y,z] coordinates and optional parent bone to the active armature rig.",
+      "requiredParams": ["name", "head", "tail"]
+    },
+    {
+      "name": "pose_bone",
+      "permissionId": "transform_write",
+      "category": "rigging",
+      "description": "Pose a bone in the active armature by Euler [rx, ry, rz] degrees and run real-time Linear Blend Skinning deformation.",
+      "requiredParams": ["bone", "rotation"]
+    },
+    {
+      "name": "bind_mesh_to_armature",
+      "permissionId": "transform_write",
+      "category": "rigging",
+      "description": "Bind a scene mesh to the active armature rig with automatic inverse-distance bone skin weights.",
+      "requiredParams": ["mesh"]
+    }
+  ],
+  "companionTools": [
+    {
+      "name": "u3ds_mcp_client",
+      "path": "tools/python/u3ds_mcp_client.py",
+      "runtime": "python3",
+      "description": "Zero-dependency Python 3 JSON-RPC 2.0 client for Ultimate 3D Studio MCP v2.0.0 server."
+    },
+    {
+      "name": "mcp_bridge_check",
+      "path": "tools/nodejs/mcp-bridge-check.mjs",
+      "runtime": "node",
+      "description": "Node.js 18+ connectivity diagnostic and tools/list health checker for Ultimate 3D Studio MCP v2.0.0."
+    },
+    {
+      "name": "ffmpeg_render_frames",
+      "path": "tools/ffmpeg/render-frames-to-mp4.sh",
+      "runtime": "bash+ffmpeg",
+      "description": "Assemble sequential PNG/JPG frames (and optional WAV/MP3 audio) into H.264 MP4 video."
+    },
+    {
+      "name": "blender_import_glb",
+      "path": "tools/blender/import-u3ds-glb.py",
+      "runtime": "blender-python",
+      "description": "Desktop Blender headless/GUI script to import exported Ultimate 3D Studio .glb scenes cleanly."
+    },
+    {
+      "name": "validate_skills",
+      "path": "tools/utilities/validate-skills.py",
+      "runtime": "python3",
+      "description": "Validates manifests, SKILL.md required sections, internal references, and secret-safety compliance."
+    }
+  ]
+}

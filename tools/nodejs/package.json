@@ -1,0 +1,13 @@
+{
+  "name": "ultimate-3d-studio-skills-bridge",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Node.js 18+ MCP v2.0.0 health check utilities for Ultimate 3D Studio.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "check": "node mcp-bridge-check.mjs"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "2.0.0",
+  "packages": {
+    "git": {
+      "required": true,
+      "purpose": "Clone and update ultimate-3d-studio-skills",
+      "install": {
+        "termux": "pkg install -y git",
+        "linux_apt": "sudo apt-get install -y git",
+        "linux_dnf": "sudo dnf install -y git",
+        "linux_pacman": "sudo pacman -S --noconfirm git",
+        "macos": "brew install git",
+        "windows": "winget install --id Git.Git -e"
+      }
+    },
+    "python3": {
+      "required": true,
+      "minVersion": "3.8",
+      "purpose": "Run MCP v2.0.0 client, examples, and repository validator (uses Python standard library only)",
+      "install": {
+        "termux": "pkg install -y python",
+        "linux_apt": "sudo apt-get install -y python3",
+        "linux_dnf": "sudo dnf install -y python3",
+        "linux_pacman": "sudo pacman -S --noconfirm python",
+        "macos": "brew install python",
+        "windows": "winget install --id Python.Python.3.12 -e"
+      }
+    },
+    "nodejs": {
+      "required": false,
+      "minVersion": "18.0",
+      "purpose": "Run Node.js MCP bridge health check and JS/TS agent integrations",
+      "install": {
+        "termux": "pkg install -y nodejs-lts",
+        "linux_apt": "sudo apt-get install -y nodejs npm",
+        "linux_dnf": "sudo dnf install -y nodejs",
+        "linux_pacman": "sudo pacman -S --noconfirm nodejs npm",
+        "macos": "brew install node",
+        "windows": "winget install --id OpenJS.NodeJS.LTS -e"
+      }
+    },
+    "ffmpeg": {
+      "required": false,
+      "purpose": "Encode rendered frame sequences to H.264 MP4 and mux WAV/AAC audio tracks",
+      "install": {
+        "termux": "pkg install -y ffmpeg",
+        "linux_apt": "sudo apt-get install -y ffmpeg",
+        "linux_dnf": "sudo dnf install -y ffmpeg",
+        "linux_pacman": "sudo pacman -S --noconfirm ffmpeg",
+        "macos": "brew install ffmpeg",
+        "windows": "winget install --id Gyan.FFmpeg -e"
+      }
+    },
+    "blender-desktop-optional": {
+      "required": false,
+      "desktopOnly": true,
+      "purpose": "Optional desktop Blender 3.6+/4.x for round-trip .glb/.obj editing (NEVER installed on Android Termux)",
+      "install": {
+        "termux": null,
+        "linux_apt": "sudo apt-get install -y blender",
+        "linux_dnf": "sudo dnf install -y blender",
+        "linux_pacman": "sudo pacman -S --noconfirm blender",
+        "macos": "brew install --cask blender",
+        "windows": "winget install --id BlenderFoundation.Blender -e"
+      }
+    }
+  }
+}
